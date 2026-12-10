@@ -9,10 +9,8 @@ description: "Use before changing, reviewing or planning the async Citius Python
 
 This is distribution `citius-python-sdk`, import package `citius_sdk`.
 It is an async-only remote gRPC SDK, not an algorithm implementation or embedded core.
-Five clients expose 23 of the current API's 98 RPCs.
+Five clients wrap a subset of the current API's RPCs.
 Generated messages/stubs are supplied by `citius-api-python`, imported as `citius_api`.
-
-Snapshot: HEAD `3c961bc`.
 
 ## Layout
 
@@ -57,7 +55,7 @@ Snapshot: HEAD `3c961bc`.
 - **PY-SDK-8** — Match annotations to real generated types; mypy and PEP 561 completeness are not enforced today.
 - **PY-SDK-9** — Test real async stub wiring against local fake servers with deterministic cleanup.
 - **PY-SDK-10** — Run the actual pip/Ruff/pytest/build CI sequence.
-- **PY-SDK-11** — Keep the configured Ruff profile and Python 3.10 compatibility; format is a separate check.
+- **PY-SDK-11** — Keep the Ruff profile and `requires-python` floor in `pyproject.toml`; format is a separate check.
 - **PY-SDK-12** — Do not add blind retries for state-changing RPCs; no SDK retry policy exists.
 - **R4.4 / R4.5 / R4.6** — Use negative controls, preserve assertions and require independent crypto evidence.
 
@@ -70,7 +68,7 @@ From the repository root, mirror `.github/workflows/ci.yml`:
 - `pytest`
 - `python -m build`
 
-CI runs Python 3.10 and 3.12 on Ubuntu, on PRs and pushes to main.
+CI runs the Python matrix in `strategy.matrix.python-version`, on PRs and pushes to main.
 Use a development environment with the test extra installed.
 
 README also documents `uv run ruff format --check src tests` and `uv run ruff check src tests`.

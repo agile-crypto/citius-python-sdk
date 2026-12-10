@@ -41,12 +41,12 @@ Hard rules: see the `citius-python-sdk-conventions` skill `RULES.md`.
 People and agents working here use these skills, kept in `.agents/skills/`. The factory console
 installs and updates them from the project's catalog by pull request; change them there, not in this repo.
 
-- `agilecrypto-contracts`: Use before planning, changing or reviewing a Citius interface across repositories: public/provider/storage protobuf compatibility, generated bindings, SDK and C ABI consumers, gRPC errors, conformance
-- `citius-proto-sync`: Synchronize Citius protobuf contracts, generated Go/Python binding releases and consumers after a public API, provider or storage proto change. Use to review generation, publishing order, import paths
+- `agilecrypto-contracts`: Use before planning, changing or reviewing a Citius interface that crosses repositories: public, provider or storage protobufs, generated bindings, SDK and C consumers, gRPC error mapping and golden rules R1–R6.
+- `citius-proto-sync`: Synchronize Citius protobuf contracts, generated Go/Python binding releases and consumers after a public API, provider or storage proto change. Use to review generation, publishing order, import paths, compatibility and source/output drift.
 - `citius-python-sdk-conventions`: Use before changing, reviewing or planning the async Citius Python SDK: generated gRPC wrappers, intent vocabulary, exceptions, TLS and per-call credentials, deadlines, typing, pytest and CI checks.
-- `code-graph`: Use before grepping or reading many files in a repo: build or refresh the repo's graphify knowledge graph and ask it where something is defined, who calls it, what a change affects and how a flow runs
-- `factory-knowledge`: Use at the start of every card and whenever you are unsure what a project wants: where the project's design goals, each repo's facts and rules, the card's own history and your notes live, which one wi
-- `intent-api-design`: Review Citius RPC, message, domain and SDK changes against the intent-based API: scopes, typed parameters, templates, properties, policy and metadata. Use before planning or reviewing public cryptogra
+- `code-graph`: Use before grepping or reading many files in a repo: build or refresh the repo's graphify knowledge graph and ask it where something is defined, who calls it, what a change affects and how a flow runs; then read only what it points to.
+- `factory-knowledge`: Use at the start of every card and whenever you are unsure what a project wants: where the project's design goals, each repo's facts and rules, the card's own history and your notes live, which one wins, and how to change what agents know (by pull request, never by memory).
+- `intent-api-design`: Review Citius RPC, message, domain and SDK changes against the intent-based API: scopes, typed parameters, templates, properties, policy and metadata. Use before planning or reviewing public cryptographic contracts and their consumers.
 
 ## Rules
 
@@ -55,7 +55,7 @@ Hard rules for this repo. Each skill's `references/` folder holds the evidence a
 ### Citius Python SDK hard rules
 
 Evidence and limitations: `.agents/skills/citius-python-sdk-conventions/references/`.
-`CI` means the configured workflow; the observed local baseline used Python 3.14.7, not the CI matrix.
+`CI` means the configured workflow; a local run on one interpreter is not the CI matrix.
 
 | ID | Rule | Enforced |
 |---|---|---|
@@ -71,7 +71,7 @@ Evidence and limitations: `.agents/skills/citius-python-sdk-conventions/referenc
 | PY-SDK-8 | Match annotations to real generated/runtime types. Do not claim mypy or published PEP 561 completeness without a configured check and shipped marker. | review |
 | PY-SDK-9 | Use pytest/pytest-asyncio, local fake gRPC servers, ephemeral ports and finally/async-context cleanup; assert contract behavior, not mock trivia. | test/CI (partial); review |
 | PY-SDK-10 | Mirror CI: install .[test], ruff check ., pytest, python -m build; record environment and blocked checks. | CI; review |
-| PY-SDK-11 | Preserve Ruff E/F/I/UP/B/ASYNC, 100-column profile and py310 target; formatting is separately documented, not in CI. | lint/CI; review |
+| PY-SDK-11 | Preserve the Ruff profile (`tool.ruff`, `tool.ruff.lint`) and the `requires-python` floor in `pyproject.toml`; formatting is separately documented, not in CI. | lint (`pyproject.toml`)/CI; review |
 | PY-SDK-12 | Do not add mutation retries without an idempotency contract; no SDK-level retry policy is configured today. | review |
 | R2.3 | Assert normalized exception types/status codes, not message strings, for RPC failures. | review |
 | R3.2 | Reject unsupported input/options rather than silently discarding them or promising unsupported parity. | review |

@@ -1,7 +1,7 @@
 # Citius Python SDK hard rules
 
 Evidence and limitations: `.agents/skills/citius-python-sdk-conventions/references/`.
-`CI` means the configured workflow; the observed local baseline used Python 3.14.7, not the CI matrix.
+`CI` means the configured workflow; a local run on one interpreter is not the CI matrix.
 
 | ID | Rule | Enforced |
 |---|---|---|
@@ -17,7 +17,7 @@ Evidence and limitations: `.agents/skills/citius-python-sdk-conventions/referenc
 | PY-SDK-8 | Match annotations to real generated/runtime types. Do not claim mypy or published PEP 561 completeness without a configured check and shipped marker. | review |
 | PY-SDK-9 | Use pytest/pytest-asyncio, local fake gRPC servers, ephemeral ports and finally/async-context cleanup; assert contract behavior, not mock trivia. | test/CI (partial); review |
 | PY-SDK-10 | Mirror CI: install .[test], ruff check ., pytest, python -m build; record environment and blocked checks. | CI; review |
-| PY-SDK-11 | Preserve Ruff E/F/I/UP/B/ASYNC, 100-column profile and py310 target; formatting is separately documented, not in CI. | lint/CI; review |
+| PY-SDK-11 | Preserve the Ruff profile (`tool.ruff`, `tool.ruff.lint`) and the `requires-python` floor in `pyproject.toml`; formatting is separately documented, not in CI. | lint (`pyproject.toml`)/CI; review |
 | PY-SDK-12 | Do not add mutation retries without an idempotency contract; no SDK-level retry policy is configured today. | review |
 | R2.3 | Assert normalized exception types/status codes, not message strings, for RPC failures. | review |
 | R3.2 | Reject unsupported input/options rather than silently discarding them or promising unsupported parity. | review |
